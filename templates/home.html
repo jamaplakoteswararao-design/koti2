@@ -1,0 +1,33 @@
+<!-- templates/home.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email OTP Demo</title>
+</head>
+<body>
+    <h1>Email OTP System</h1>
+
+    <!-- Form to send OTP -->
+    <h2>Send OTP</h2>
+    <form method="POST" action="/send-otp/">
+        {% csrf_token %}
+        <label for="email">Enter your email:</label>
+        <input type="email" name="email" required>
+        <button type="submit">Send OTP</button>
+    </form>
+
+    <hr>
+
+    <!-- Form to verify OTP -->
+    <h2>Verify OTP</h2>
+    <form method="POST" action="/verify-otp/">
+        {% csrf_token %}
+       
+        <label for="otp">Enter OTP:</label>
+        <input type="text" name="otp" required>
+        <button type="submit">Verify OTP</button>
+    </form>
+</body>
+</html>
